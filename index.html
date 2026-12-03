@@ -848,8 +848,10 @@ footer .logo-big{width:190px;margin-bottom:12px}
   }
   q.addEventListener('input',search);
 
-  // bid form: emails submissions via FormSubmit (change the address below when the real inbox is ready)
+  // bid form: emails submissions to info@imperialfieldservices.com via FormSubmit.
+  // ENDPOINT is FormSubmit's private ID for that inbox (activated 2026-12-03), used so the address is not in the request URL.
   var TO='info@imperialfieldservices.com';
+  var ENDPOINT='https://formsubmit.co/ajax/0c5d38f873a75da6ff6ab1c026a80150';
   var form=document.getElementById('bidForm'), msg=document.getElementById('formMsg'), done=document.getElementById('formDone');
   var submitBtn=form.querySelector('button[type=submit]');
   form.addEventListener('submit',function(e){
@@ -857,7 +859,7 @@ footer .logo-big{width:190px;margin-bottom:12px}
     var name=form.name.value.trim(), email=form.email.value.trim(), addr=form.address.value.trim();
     if(!name||!addr||!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='Please add your name, a valid email and the property address.';msg.style.color='var(--gold-deep)';return}
     if(form._honey.value){return}
-    msg.textContent='Sending…';msg.style.color='';submitBtn.disabled=true;done.hidden=true;
+    msg.textContent='Sending… this can take up to a minute. Please keep this page open.';msg.style.color='';submitBtn.disabled=true;done.hidden=true;
     var payload={
       _subject:'Bid request: '+addr,
       _template:'table',
@@ -867,10 +869,15 @@ footer .logo-big{width:190px;margin-bottom:12px}
       'Property address':addr,'Client type':form.type.value,'Needed by':form.when.value,
       'Services needed':form.services.value.trim(),'Notes':form.notes.value.trim()
     };
-    fetch('https://formsubmit.co/ajax/'+TO,{
-      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)
-    }).then(function(r){return r.json()}).then(function(d){
-      if(!d||String(d.success)!=='true') throw new Error('send failed');
+    function send(){
+      return fetch(ENDPOINT,{
+        method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)
+      }).then(function(r){return r.json()}).then(function(d){
+        if(!d||String(d.success)!=='true') throw new Error('send failed');
+      });
+    }
+    // the mail service sometimes fails on the first try, so retry once before giving up
+    send().catch(function(){msg.textContent='Still sending… one more moment.';return send()}).then(function(){
       done.textContent='Thanks, '+name+'. Your bid request for '+addr+' was sent. We will reply within one business day. Need it faster? Call (214) 217-2723.';
       done.hidden=false;form.reset();msg.textContent='Name, email and address are required.';
     }).catch(function(){
