@@ -21,9 +21,9 @@ COMPANY = {
     "name": "Imperial Field Services LLC",
     "short": "Imperial Field Services",
     "address": "______________________________",   # street, city, state ZIP
-    "phone": "______________",
-    "email": "______________________________",
-    "website": "",
+    "phone": "(214) 217-2723",
+    "email": "info@imperialfieldservices.com",
+    "website": "www.imperialfieldservices.com",
     "org_state": "______________",                 # state the LLC is organized in
     "law_state": "______________",                 # governing law / arbitration state
     "venue": "the county and state in which Imperial Field Services LLC maintains its principal office",
