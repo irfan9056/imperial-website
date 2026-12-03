@@ -319,8 +319,7 @@ footer .logo-big{width:190px;margin-bottom:12px}
 <div class="topbar">
   <div class="wrap">
     <span class="live">Now accepting work orders in 28 states</span>
-    <!-- PHONE: add the company number here when ready, e.g. Call <b><a class="tel" href="tel:+1XXXXXXXXXX">(XXX) XXX-XXXX</a></b> &nbsp;·&nbsp; -->
-    <span><b><a class="tel" href="mailto:info@imperialfieldservices.com">info@imperialfieldservices.com</a></b></span>
+    <span>Call <b><a class="tel" href="tel:+12142172723">(214) 217-2723</a></b> &nbsp;·&nbsp; <b><a class="tel" href="mailto:info@imperialfieldservices.com">info@imperialfieldservices.com</a></b></span>
   </div>
 </div>
 
@@ -733,8 +732,7 @@ footer .logo-big{width:190px;margin-bottom:12px}
       <h2 style="margin-top:16px">Send us a property. <span class="gold">We'll take it from here</span></h2>
       <p class="lede" style="margin-top:18px">Tell us the address and what it needs. You'll get an itemized bid, usually within one business day.</p>
       <div class="contact-lines">
-        <!-- PHONE: put the number inside the span below, e.g. <a class="tel" href="tel:+1XXXXXXXXXX">(XXX) XXX-XXXX</a> -->
-        <div><span class="k">Phone</span><span class="v" id="cPhone"></span><span></span></div>
+        <div><span class="k">Phone</span><span class="v" id="cPhone"><a class="tel" href="tel:+12142172723">(214) 217-2723</a></span><button class="copy" data-copy="cPhone" type="button">Copy</button></div>
         <div><span class="k">Email</span><span class="v" id="cEmail"><a class="tel" href="mailto:info@imperialfieldservices.com">info@imperialfieldservices.com</a></span><button class="copy" data-copy="cEmail" type="button">Copy</button></div>
         <div><span class="k">Hours</span><span class="v">Mon to Sat, 7a to 7p · Emergencies 24/7</span><span></span></div>
       </div>
@@ -769,7 +767,7 @@ footer .logo-big{width:190px;margin-bottom:12px}
       </div>
       <div><h4>Services</h4><ul><li><a href="#services">Initial Secure &amp; Rekey</a></li><li><a href="#services">Winterization</a></li><li><a href="#services">Trash-Outs</a></li><li><a href="#services">Lawn &amp; Grounds</a></li><li><a href="#services">Repairs &amp; Rehab</a></li><li><a href="#services">Inspections</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#process">Our Process</a></li><li><a href="#documentation">Photo Standard</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#areas">Coverage Map</a></li><li><a href="#vendors">Become a Vendor</a></li><li><a href="docs/Imperial-Field-Services-Contractor-Agreement.pdf" download>Contractor Agreement (PDF)</a></li><li><a href="docs/Imperial-Field-Services-W9.pdf" download>Form W-9 (PDF)</a></li></ul></div>
-      <div><h4>Contact</h4><ul><!-- PHONE: add <li><a class="tel" href="tel:+1XXXXXXXXXX">(XXX) XXX-XXXX</a></li> --><li><a class="tel" href="mailto:info@imperialfieldservices.com">info@imperialfieldservices.com</a></li><li>Mon to Sat, 7a to 7p</li><li>Emergencies 24/7</li><li><a href="#contact" class="gold">Request a Bid →</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a class="tel" href="tel:+12142172723">(214) 217-2723</a></li><li><a class="tel" href="mailto:info@imperialfieldservices.com">info@imperialfieldservices.com</a></li><li>Mon to Sat, 7a to 7p</li><li>Emergencies 24/7</li><li><a href="#contact" class="gold">Request a Bid →</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Imperial Field Services LLC. All rights reserved.</span><span>Property preservation · Inspections · REO · Repairs</span></div>
   </div>
@@ -846,10 +844,10 @@ footer .logo-big{width:190px;margin-bottom:12px}
       method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)
     }).then(function(r){return r.json()}).then(function(d){
       if(!d||String(d.success)!=='true') throw new Error('send failed');
-      done.textContent='Thanks, '+name+'. Your bid request for '+addr+' was sent. We will reply within one business day.';
+      done.textContent='Thanks, '+name+'. Your bid request for '+addr+' was sent. We will reply within one business day. Need it faster? Call (214) 217-2723.';
       done.hidden=false;form.reset();msg.textContent='Name, email and address are required.';
     }).catch(function(){
-      msg.textContent='We could not send the form. Please email '+TO+'.';msg.style.color='var(--gold-deep)';
+      msg.textContent='We could not send the form. Please call (214) 217-2723 or email '+TO+'.';msg.style.color='var(--gold-deep)';
     }).finally(function(){submitBtn.disabled=false});
   });
 })();
